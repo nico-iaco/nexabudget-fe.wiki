@@ -14,7 +14,7 @@ NexaBudget Frontend is designed as a modern Single Page Application (SPA) levera
 * **TanStack Query (React Query) 5**: Server-state cache for all remote data — deduplication, background refetching, and invalidation.
 * **Axios**: HTTP client, wrapped in a single configured instance with auth interceptors (see [API Client Layer](api_client.md)).
 * **Day.js**: Lightweight alternative to Moment.js for date parsing, validation, manipulation, and formatting.
-* **Charts**: hand-written SVG/DOM components in `src/components/dashboard/` and `src/components/reports/` — no chart library. The last G2 chart (`@ant-design/plots`) was replaced because it pulled a 1.26 MB chunk for a single donut.
+* **Charts**: hand-written SVG/DOM components in `src/components/dashboard/` and `src/components/investments/` — no chart library. The last G2 chart (`@ant-design/plots`) was replaced because it pulled a 1.26 MB chunk for a single donut.
 * **i18next**: Internationalization framework supporting complete bilingual localization (English & Italian).
 
 ---
@@ -116,7 +116,7 @@ To prevent redundant API calls and prop drilling, `Layout` gathers shared data t
 
 Crypto and API-key modals are **not** hosted here — they are owned by `CryptoPage` and `src/pages/settings/ApiKeysCard.tsx`.
 
-> `outletContext.transactionRefreshKey` is **deprecated and inert**: it is declared with no setter and only still appears in the dashboard query key. Use `queryClient.invalidateQueries` with a key from `src/queryKeys.ts` (or `invalidateDerivedData`) instead.
+> `outletContext.transactionRefreshKey` has been removed (it was inert). Use `queryClient.invalidateQueries` with a key from `src/queryKeys.ts` (or `invalidateDerivedData`) instead.
 
 ### Navigation source of truth
 
